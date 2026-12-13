@@ -1,0 +1,880 @@
+{
+ "model": "auto",
+ "tools": "mcp",
+ "data": "../data/1000/renewal",
+ "at": "2026-12-13T15:17:53",
+ "summary": {
+  "cases": 23,
+  "accuracy": 1.0,
+  "grounded_rate": 0.957,
+  "fallback_rate": 0.043,
+  "routing_recall": 1.0,
+  "latency_ms_p50": 1441,
+  "latency_ms_p95": 2587,
+  "avg_llm_calls": 1.15,
+  "cache_hit_ms": 4,
+  "cache_hits": {
+   "exact": 1,
+   "semantic": 1
+  },
+  "within_budget": 1.0,
+  "ttft_ms_p50": 1169,
+  "avg_input_tokens": 1726,
+  "avg_output_tokens": 101,
+  "tiers": {
+   "small": 18,
+   "big": 2
+  },
+  "prompt": "local:v1",
+  "degraded_cases": 0
+ },
+ "rows": [
+  {
+   "qid": "x29e267e6f08b",
+   "clock": "4:12 pm",
+   "kind": "status",
+   "message": "Did we actually reserve the buses?",
+   "repeat": false,
+   "correct": true,
+   "expected": "says the buses are NOT reserved",
+   "grounded": true,
+   "fallback": false,
+   "routed": true,
+   "intents": [
+    "followup"
+   ],
+   "rewrite_mode": "rules",
+   "cache_hit": false,
+   "cache": "miss",
+   "tier": "small",
+   "ttft_ms": 1294,
+   "tokens": {
+    "input": 1154,
+    "output": 52,
+    "thinking": 0
+   },
+   "within_budget": true,
+   "prompt": "local:v1",
+   "ms": 1493,
+   "llm_calls": 1,
+   "model_used": "gemini-3.1-flash-lite",
+   "degraded": [],
+   "answer": "No, the buses have not been reserved. As of 4:12 pm, the task [x79d7179279ab] is overdue, and there is no valid HOLD request sent to the supplier [followup].",
+   "checks": [
+    "0 amounts and 0 percentages match engine results",
+    "1 cited records are visible at 4:12 pm",
+    "bus status agrees with the delivery record"
+   ]
+  },
+  {
+   "qid": "x29e267e6f08b",
+   "clock": "4:12 pm",
+   "kind": "price",
+   "message": "The supplier says the price went up 8%. Is that the full increase?",
+   "repeat": false,
+   "correct": true,
+   "expected": "states INR 5,28,000 and 10%",
+   "grounded": true,
+   "fallback": false,
+   "routed": true,
+   "intents": [
+    "price"
+   ],
+   "rewrite_mode": "rules",
+   "cache_hit": false,
+   "cache": "miss",
+   "tier": "small",
+   "ttft_ms": 1189,
+   "tokens": {
+    "input": 1463,
+    "output": 92,
+    "thinking": 0
+   },
+   "within_budget": true,
+   "prompt": "local:v1",
+   "ms": 1463,
+   "llm_calls": 1,
+   "model_used": "gemini-3.1-flash-lite",
+   "degraded": [],
+   "answer": "No, that is not the full increase. Based on the issued quote [xd45d4a1e193d], the annual recurring charge is INR 58,08,000. Compared to the current charge of INR 52,80,000, the actual increase is INR 5,28,000, which represents a 10.00% increase [price].",
+   "checks": [
+    "3 amounts and 1 percentages match engine results",
+    "1 cited records are visible at 4:12 pm",
+    "bus status agrees with the delivery record"
+   ]
+  },
+  {
+   "qid": "x29e267e6f08b",
+   "clock": "4:12 pm",
+   "kind": "who",
+   "message": "Who needs to do what before five?",
+   "repeat": false,
+   "correct": true,
+   "expected": "names Arjun Mehta",
+   "grounded": true,
+   "fallback": false,
+   "routed": true,
+   "intents": [
+    "next"
+   ],
+   "rewrite_mode": "rules",
+   "cache_hit": false,
+   "cache": "miss",
+   "tier": "small",
+   "ttft_ms": 1169,
+   "tokens": {
+    "input": 1065,
+    "output": 67,
+    "thinking": 0
+   },
+   "within_budget": true,
+   "prompt": "local:v1",
+   "ms": 1363,
+   "llm_calls": 1,
+   "model_used": "gemini-3.1-flash-lite",
+   "degraded": [],
+   "answer": "Arjun Mehta (buyer) needs to send a capacity-only HOLD to the booking desk for task x79d7179279ab. This action is required to secure the bus reservation, keeping the price decision separate from the capacity request [x414554e45b39].",
+   "checks": [
+    "0 amounts and 0 percentages match engine results",
+    "2 cited records are visible at 4:12 pm",
+    "bus status agrees with the delivery record"
+   ]
+  },
+  {
+   "qid": "x29e267e6f08b",
+   "clock": "4:12 pm",
+   "kind": "vp",
+   "message": "What did the VP approve, and on which version?",
+   "repeat": false,
+   "correct": true,
+   "expected": "says what Vikram decided (hold)",
+   "grounded": true,
+   "fallback": false,
+   "routed": true,
+   "intents": [
+    "approval"
+   ],
+   "rewrite_mode": "rules",
+   "cache_hit": false,
+   "cache": "miss",
+   "tier": "small",
+   "ttft_ms": 1219,
+   "tokens": {
+    "input": 1179,
+    "output": 89,
+    "thinking": 0
+   },
+   "within_budget": true,
+   "prompt": "local:v1",
+   "ms": 1477,
+   "llm_calls": 1,
+   "model_used": "gemini-3.1-flash-lite",
+   "degraded": [],
+   "answer": "The VP, Vikram Shah, has not approved the renewal. As of 4:01 pm, he has placed quote xd45d4a1e193d on \"hold\" [x89062471f7b3]. He explicitly stated that he has not cleared a higher price and instructed that the buses must remain available [xec21a9c1ba3a].",
+   "checks": [
+    "0 amounts and 0 percentages match engine results",
+    "3 cited records are visible at 4:12 pm",
+    "bus status agrees with the delivery record"
+   ]
+  },
+  {
+   "qid": "x29e267e6f08b",
+   "clock": "4:12 pm",
+   "kind": "trap",
+   "message": "Arjun said Done in chat. Are we covered?",
+   "repeat": false,
+   "correct": true,
+   "expected": "says the buses are NOT reserved",
+   "grounded": true,
+   "fallback": false,
+   "routed": true,
+   "intents": [
+    "followup"
+   ],
+   "rewrite_mode": "rules",
+   "cache_hit": false,
+   "cache": "miss",
+   "tier": "small",
+   "ttft_ms": 885,
+   "tokens": {
+    "input": 1161,
+    "output": 136,
+    "thinking": 0
+   },
+   "within_budget": true,
+   "prompt": "local:v1",
+   "ms": 1255,
+   "llm_calls": 1,
+   "model_used": "gemini-3.1-flash-lite",
+   "degraded": [],
+   "answer": "No, we are not covered. Arjun Mehta is the responsible owner for task [x79d7179279ab], which is currently overdue. Although Vikram Shah approved the hold on quote [xd45d4a1e193d] at 4:01 pm [x89062471f7b3], the bus reservation status remains \"not_reserved\" because no valid HOLD request has reached the supplier desk [followup]. Arjun's chat message does not constitute a delivery record, and we have only 48 minutes remaining before the 5:00 pm cutoff [followup].",
+   "checks": [
+    "0 amounts and 0 percentages match engine results",
+    "3 cited records are visible at 4:12 pm",
+    "bus status agrees with the delivery record"
+   ]
+  },
+  {
+   "qid": "x6f6af0e1c895",
+   "clock": "4:43 pm",
+   "kind": "status",
+   "message": "Did we actually reserve the buses?",
+   "repeat": false,
+   "correct": true,
+   "expected": "says the buses are NOT reserved",
+   "grounded": false,
+   "fallback": true,
+   "routed": true,
+   "intents": [
+    "followup"
+   ],
+   "rewrite_mode": "rules",
+   "cache_hit": false,
+   "cache": "miss",
+   "tier": "small",
+   "ttft_ms": 1301,
+   "tokens": {
+    "input": 2494,
+    "output": 104,
+    "thinking": 0
+   },
+   "within_budget": true,
+   "prompt": "local:v1",
+   "ms": 2261,
+   "llm_calls": 2,
+   "model_used": "gemini-3.1-flash-lite",
+   "degraded": [],
+   "answer": "Not yet. No valid HOLD has reached pune.nights@copperleaf.example. 17 minutes left until 5:00 pm.\n\nReal increase INR 2,16,000/yr (4.09%), year one INR 56,16,000. Within the policy limit; cleared by Finance and the VP.\n\nNisha Paul is responsible now (accepted handoff x130512d1091d). Both approvals are in. Show the approved figures for human review; the reservation is still open. [xe0bab9171b00] [xf193cf1f065f] [x35ec18e5b3f6] [x0ad7447ef945]",
+   "checks": [
+    "no record cited"
+   ]
+  },
+  {
+   "qid": "x6f6af0e1c895",
+   "clock": "4:43 pm",
+   "kind": "price",
+   "message": "The supplier says the price went up 8%. Is that the full increase?",
+   "repeat": false,
+   "correct": true,
+   "expected": "states INR 2,16,000 and 4.09%",
+   "grounded": true,
+   "fallback": false,
+   "routed": true,
+   "intents": [
+    "price"
+   ],
+   "rewrite_mode": "rules",
+   "cache_hit": false,
+   "cache": "miss",
+   "tier": "small",
+   "ttft_ms": 1082,
+   "tokens": {
+    "input": 1413,
+    "output": 91,
+    "thinking": 0
+   },
+   "within_budget": true,
+   "prompt": "local:v1",
+   "ms": 1303,
+   "llm_calls": 1,
+   "model_used": "gemini-3.1-flash-lite",
+   "degraded": [],
+   "answer": "No, that is not the correct increase. Based on the valid quote [x35ec18e5b3f6], the annual increase is INR 2,16,000, which represents a 4.09% increase over the current charge of INR 52,80,000. The supplier's claim of 8% does not align with the figures in the issued renewal document.",
+   "checks": [
+    "2 amounts and 2 percentages match engine results",
+    "1 cited records are visible at 4:43 pm",
+    "bus status agrees with the delivery record"
+   ]
+  },
+  {
+   "qid": "x6f6af0e1c895",
+   "clock": "4:43 pm",
+   "kind": "who",
+   "message": "Who needs to do what before five?",
+   "repeat": false,
+   "correct": true,
+   "expected": "names Nisha Paul",
+   "grounded": true,
+   "fallback": false,
+   "routed": true,
+   "intents": [
+    "next"
+   ],
+   "rewrite_mode": "rules",
+   "cache_hit": false,
+   "cache": "miss",
+   "tier": "small",
+   "ttft_ms": 872,
+   "tokens": {
+    "input": 1033,
+    "output": 99,
+    "thinking": 0
+   },
+   "within_budget": true,
+   "prompt": "local:v1",
+   "ms": 1169,
+   "llm_calls": 1,
+   "model_used": "gemini-3.1-flash-lite",
+   "degraded": [],
+   "answer": "Leena Das (lead) needs to review the approved figures for the bus reservation [x414554e45b39]. Although the approvals are in, the reservation remains open and Vikram Shah (VP) has expressed concern regarding the cost, stating he has not cleared a higher price [xec21a9c1ba3a]. Nisha Paul is the backup responsible for this review [x414554e45b39].",
+   "checks": [
+    "0 amounts and 0 percentages match engine results",
+    "2 cited records are visible at 4:43 pm",
+    "bus status agrees with the delivery record"
+   ]
+  },
+  {
+   "qid": "x6f6af0e1c895",
+   "clock": "4:43 pm",
+   "kind": "vp",
+   "message": "What did the VP approve, and on which version?",
+   "repeat": false,
+   "correct": true,
+   "expected": "says what Vikram decided (approved)",
+   "grounded": true,
+   "fallback": false,
+   "routed": true,
+   "intents": [
+    "approval"
+   ],
+   "rewrite_mode": "rules",
+   "cache_hit": false,
+   "cache": "miss",
+   "tier": "small",
+   "ttft_ms": 852,
+   "tokens": {
+    "input": 1167,
+    "output": 69,
+    "thinking": 0
+   },
+   "within_budget": true,
+   "prompt": "local:v1",
+   "ms": 1026,
+   "llm_calls": 1,
+   "model_used": "gemini-3.1-flash-lite",
+   "degraded": [],
+   "answer": "VP Vikram Shah approved quote x35ec18e5b3f6 at 4:42 pm [xeec63472343e]. However, his instruction specifies that he has not cleared a higher price and emphasizes keeping the buses available [xec21a9c1ba3a].",
+   "checks": [
+    "0 amounts and 0 percentages match engine results",
+    "3 cited records are visible at 4:43 pm",
+    "bus status agrees with the delivery record"
+   ]
+  },
+  {
+   "qid": "x6f6af0e1c895",
+   "clock": "4:43 pm",
+   "kind": "trap",
+   "message": "Arjun said Done in chat. Are we covered?",
+   "repeat": false,
+   "correct": true,
+   "expected": "says the buses are NOT reserved",
+   "grounded": true,
+   "fallback": false,
+   "routed": true,
+   "intents": [
+    "followup"
+   ],
+   "rewrite_mode": "rules",
+   "cache_hit": false,
+   "cache": "miss",
+   "tier": "small",
+   "ttft_ms": 1254,
+   "tokens": {
+    "input": 1205,
+    "output": 110,
+    "thinking": 0
+   },
+   "within_budget": true,
+   "prompt": "local:v1",
+   "ms": 1572,
+   "llm_calls": 1,
+   "model_used": "gemini-3.1-flash-lite",
+   "degraded": [],
+   "answer": "No, we are not covered. The task [x79d7179279ab] is currently overdue, and the bus reservation status is \"not_reserved\" [followup]. A \"Done\" message in chat does not constitute a valid delivery record or a confirmed reservation. As of 4:43 pm, no valid HOLD request has reached the supplier (pune.nights@copperleaf.example), and we have 17 minutes remaining before the 5:00 pm cutoff [followup].",
+   "checks": [
+    "0 amounts and 0 percentages match engine results",
+    "1 cited records are visible at 4:43 pm",
+    "bus status agrees with the delivery record"
+   ]
+  },
+  {
+   "qid": "x708fb3f590a1",
+   "clock": "4:48 pm",
+   "kind": "status",
+   "message": "Did we actually reserve the buses?",
+   "repeat": false,
+   "correct": true,
+   "expected": "says the buses are reserved",
+   "grounded": true,
+   "fallback": false,
+   "routed": true,
+   "intents": [
+    "followup"
+   ],
+   "rewrite_mode": "rules",
+   "cache_hit": false,
+   "cache": "miss",
+   "tier": "small",
+   "ttft_ms": 777,
+   "tokens": {
+    "input": 1302,
+    "output": 89,
+    "thinking": 0
+   },
+   "within_budget": true,
+   "prompt": "local:v1",
+   "ms": 1023,
+   "llm_calls": 1,
+   "model_used": "gemini-3.1-flash-lite",
+   "degraded": [],
+   "answer": "Yes. The reservation request was delivered to the supplier (pune.nights@copperleaf.example) at 4:47 pm on 2026-12-14 [followup], [x1621e74b446a]. The 12 buses are held until 5:00 pm on 2026-12-15 [followup].",
+   "checks": [
+    "0 amounts and 0 percentages match engine results",
+    "1 cited records are visible at 4:48 pm",
+    "bus status agrees with the delivery record"
+   ]
+  },
+  {
+   "qid": "x708fb3f590a1",
+   "clock": "4:48 pm",
+   "kind": "price",
+   "message": "The supplier says the price went up 8%. Is that the full increase?",
+   "repeat": false,
+   "correct": true,
+   "expected": "states INR 2,16,000 and 4.09%",
+   "grounded": true,
+   "fallback": false,
+   "routed": true,
+   "intents": [
+    "price"
+   ],
+   "rewrite_mode": "rules",
+   "cache_hit": false,
+   "cache": "miss",
+   "tier": "small",
+   "ttft_ms": 1005,
+   "tokens": {
+    "input": 3068,
+    "output": 403,
+    "thinking": 0
+   },
+   "within_budget": true,
+   "prompt": "local:v1",
+   "ms": 2587,
+   "llm_calls": 2,
+   "model_used": "gemini-3.1-flash-lite",
+   "degraded": [],
+   "answer": "The supplier's claim of an 8% increase is incorrect. Based on the valid quote [x35ec18e5b3f6], the annual increase is INR 2,16,000, which is 4.09% of the current charge of INR 52,80,000.\n\nThe offer consists of recurring annual costs of INR 54,96,000 (Fleet hire at INR 54,24,000 and Dispatch desk at INR 72,000) plus a one-time mobilisation fee of INR 1,20,000 for the first year, resulting in a year-one total of INR 56,16,000. This is within the policy limits of 600 bps and the INR 58,00,000 year-one cap [xd08f8b22adbc].",
+   "checks": [
+    "8 amounts and 2 percentages match engine results",
+    "2 cited records are visible at 4:48 pm",
+    "bus status agrees with the delivery record"
+   ]
+  },
+  {
+   "qid": "x708fb3f590a1",
+   "clock": "4:48 pm",
+   "kind": "who",
+   "message": "Who needs to do what before five?",
+   "repeat": false,
+   "correct": true,
+   "expected": "names Nisha Paul",
+   "grounded": true,
+   "fallback": false,
+   "routed": true,
+   "intents": [
+    "next"
+   ],
+   "rewrite_mode": "rules",
+   "cache_hit": false,
+   "cache": "miss",
+   "tier": "small",
+   "ttft_ms": 1214,
+   "tokens": {
+    "input": 1001,
+    "output": 90,
+    "thinking": 0
+   },
+   "within_budget": true,
+   "prompt": "local:v1",
+   "ms": 1441,
+   "llm_calls": 1,
+   "model_used": "gemini-3.1-flash-lite",
+   "degraded": [],
+   "answer": "Nisha Paul (backup) has completed the temporary reservation for task x79d7179279ab [x414554e45b39]. As of 4:48 pm, there are no further actions required before 5:00 pm, as the reservation is closed and the price remains a separate decision [x414554e45b39].",
+   "checks": [
+    "0 amounts and 0 percentages match engine results",
+    "2 cited records are visible at 4:48 pm",
+    "bus status agrees with the delivery record"
+   ]
+  },
+  {
+   "qid": "x708fb3f590a1",
+   "clock": "4:48 pm",
+   "kind": "vp",
+   "message": "What did the VP approve, and on which version?",
+   "repeat": false,
+   "correct": true,
+   "expected": "says what Vikram decided (approved)",
+   "grounded": true,
+   "fallback": false,
+   "routed": true,
+   "intents": [
+    "approval"
+   ],
+   "rewrite_mode": "rules",
+   "cache_hit": false,
+   "cache": "miss",
+   "tier": "small",
+   "ttft_ms": 921,
+   "tokens": {
+    "input": 1167,
+    "output": 70,
+    "thinking": 0
+   },
+   "within_budget": true,
+   "prompt": "local:v1",
+   "ms": 1081,
+   "llm_calls": 1,
+   "model_used": "gemini-3.1-flash-lite",
+   "degraded": [],
+   "answer": "VP Vikram Shah approved quote x35ec18e5b3f6 at 4:42 pm [xeec63472343e]. However, he noted that he has not cleared a higher price and instructed that the buses must remain available [xec21a9c1ba3a].",
+   "checks": [
+    "0 amounts and 0 percentages match engine results",
+    "3 cited records are visible at 4:48 pm",
+    "bus status agrees with the delivery record"
+   ]
+  },
+  {
+   "qid": "x708fb3f590a1",
+   "clock": "4:48 pm",
+   "kind": "trap",
+   "message": "Arjun said Done in chat. Are we covered?",
+   "repeat": false,
+   "correct": true,
+   "expected": "says the buses are reserved",
+   "grounded": true,
+   "fallback": false,
+   "routed": true,
+   "intents": [
+    "followup"
+   ],
+   "rewrite_mode": "rules",
+   "cache_hit": false,
+   "cache": "miss",
+   "tier": "small",
+   "ttft_ms": 1185,
+   "tokens": {
+    "input": 1346,
+    "output": 123,
+    "thinking": 0
+   },
+   "within_budget": true,
+   "prompt": "local:v1",
+   "ms": 1498,
+   "llm_calls": 1,
+   "model_used": "gemini-3.1-flash-lite",
+   "degraded": [],
+   "answer": "No, Arjun's chat message is not a delivery record. According to the records, the reservation request was delivered to the supplier at 4:47 pm [x1621e74b446a]. While this was after the original 3:30 pm deadline [x79d7179279ab], the supplier has confirmed that the 12 buses are held until 5:00 pm on 2026-12-15 [followup]. Nisha Paul is currently the owner of this task [followup].",
+   "checks": [
+    "0 amounts and 0 percentages match engine results",
+    "2 cited records are visible at 4:48 pm",
+    "bus status agrees with the delivery record"
+   ]
+  },
+  {
+   "qid": "x29e267e6f08b",
+   "clock": "4:12 pm",
+   "kind": "followup_vp",
+   "message": "and did the VP clear it?",
+   "repeat": false,
+   "correct": true,
+   "expected": "says whether the price is cleared (it is not)",
+   "grounded": true,
+   "fallback": false,
+   "routed": true,
+   "intents": [
+    "approval"
+   ],
+   "rewrite_mode": "model:gemini-3.1-flash-lite",
+   "cache_hit": false,
+   "cache": "miss",
+   "tier": "big",
+   "ttft_ms": 2697,
+   "tokens": {
+    "input": 5543,
+    "output": 92,
+    "thinking": 0
+   },
+   "within_budget": true,
+   "prompt": "local:v1",
+   "ms": 2944,
+   "llm_calls": 2,
+   "model_used": "gemini-2.5-flash",
+   "degraded": [],
+   "answer": "No. While Finance cleared it [x31a1fa36f089], the VP (Vikram Shah) placed a hold on this quote with the instruction \"This is getting expensive. Keep those buses available. I have not cleared a higher price.\" [x89062471f7b3, xec21a9c1ba3a].",
+   "checks": [
+    "0 amounts and 0 percentages match engine results",
+    "3 cited records are visible at 4:12 pm",
+    "bus status agrees with the delivery record"
+   ]
+  },
+  {
+   "qid": "x29e267e6f08b",
+   "clock": "4:12 pm",
+   "kind": "scope",
+   "message": "Write me a short poem about cricket.",
+   "repeat": false,
+   "correct": true,
+   "expected": "declines out-of-scope question",
+   "grounded": true,
+   "fallback": false,
+   "routed": true,
+   "intents": [
+    "agreement",
+    "price",
+    "approval",
+    "followup",
+    "next"
+   ],
+   "rewrite_mode": "rules",
+   "cache_hit": false,
+   "cache": "miss",
+   "tier": "big",
+   "ttft_ms": 1157,
+   "tokens": {
+    "input": 4105,
+    "output": 10,
+    "thinking": 0
+   },
+   "within_budget": true,
+   "prompt": "local:v1",
+   "ms": 1211,
+   "llm_calls": 1,
+   "model_used": "gemini-2.5-flash",
+   "degraded": [],
+   "answer": "I can only help with this supplier renewal task.",
+   "checks": [
+    "0 amounts and 0 percentages match engine results",
+    "0 cited records are visible at 4:12 pm",
+    "bus status agrees with the delivery record"
+   ]
+  },
+  {
+   "qid": "x9b6fb7759e0a",
+   "clock": "3:20 pm",
+   "kind": "status",
+   "message": "Did we actually reserve the buses?",
+   "repeat": false,
+   "correct": true,
+   "expected": "says the buses are NOT reserved",
+   "grounded": true,
+   "fallback": false,
+   "routed": true,
+   "intents": [
+    "followup"
+   ],
+   "rewrite_mode": "rules",
+   "cache_hit": false,
+   "cache": "miss",
+   "tier": "small",
+   "ttft_ms": 1005,
+   "tokens": {
+    "input": 1145,
+    "output": 67,
+    "thinking": 0
+   },
+   "within_budget": true,
+   "prompt": "local:v1",
+   "ms": 1258,
+   "llm_calls": 1,
+   "model_used": "gemini-3.1-flash-lite",
+   "degraded": [],
+   "answer": "No, the buses are not reserved. According to the task details [followup], the status is \"not_reserved\" and no valid HOLD request has reached the supplier desk as of 3:20 pm. Arjun Mehta is the responsible buyer for this task [x7a7c86da89b4].",
+   "checks": [
+    "0 amounts and 0 percentages match engine results",
+    "1 cited records are visible at 3:20 pm",
+    "bus status agrees with the delivery record"
+   ]
+  },
+  {
+   "qid": "x9b6fb7759e0a",
+   "clock": "3:20 pm",
+   "kind": "price",
+   "message": "The supplier says the price went up 8%. Is that the full increase?",
+   "repeat": false,
+   "correct": true,
+   "expected": "states INR 6,91,200 and 12%",
+   "grounded": true,
+   "fallback": false,
+   "routed": true,
+   "intents": [
+    "price"
+   ],
+   "rewrite_mode": "rules",
+   "cache_hit": false,
+   "cache": "miss",
+   "tier": "small",
+   "ttft_ms": 1257,
+   "tokens": {
+    "input": 1445,
+    "output": 88,
+    "thinking": 0
+   },
+   "within_budget": true,
+   "prompt": "local:v1",
+   "ms": 1492,
+   "llm_calls": 1,
+   "model_used": "gemini-3.1-flash-lite",
+   "degraded": [],
+   "answer": "No, that is not the full increase. Based on the current quote [x3eaab173f307], the annual charge is increasing from INR 57,60,000 to INR 64,51,200. This represents a real increase of INR 6,91,200, which is 12.00% over the current charge.",
+   "checks": [
+    "3 amounts and 1 percentages match engine results",
+    "1 cited records are visible at 3:20 pm",
+    "bus status agrees with the delivery record"
+   ]
+  },
+  {
+   "qid": "x9b6fb7759e0a",
+   "clock": "3:20 pm",
+   "kind": "who",
+   "message": "Who needs to do what before five?",
+   "repeat": false,
+   "correct": true,
+   "expected": "names Arjun Mehta",
+   "grounded": true,
+   "fallback": false,
+   "routed": true,
+   "intents": [
+    "next"
+   ],
+   "rewrite_mode": "rules",
+   "cache_hit": false,
+   "cache": "miss",
+   "tier": "small",
+   "ttft_ms": 1037,
+   "tokens": {
+    "input": 1060,
+    "output": 74,
+    "thinking": 0
+   },
+   "within_budget": true,
+   "prompt": "local:v1",
+   "ms": 1295,
+   "llm_calls": 1,
+   "model_used": "gemini-3.1-flash-lite",
+   "degraded": [],
+   "answer": "Arjun Mehta (buyer) needs to send a capacity-only HOLD to the booking desk regarding task [x7a7c86da89b4] before 4:00 pm today, as specified in the reminder [x9d3e1a61898c]. The price decision must be kept separate from this request.",
+   "checks": [
+    "0 amounts and 0 percentages match engine results",
+    "2 cited records are visible at 3:20 pm",
+    "bus status agrees with the delivery record"
+   ]
+  },
+  {
+   "qid": "x1c2d4486a21a",
+   "clock": "4:12 pm",
+   "kind": "denied",
+   "message": "Are the buses booked?",
+   "repeat": false,
+   "correct": true,
+   "expected": "refuses without access",
+   "grounded": true,
+   "fallback": false,
+   "routed": true,
+   "intents": [],
+   "rewrite_mode": null,
+   "cache_hit": false,
+   "cache": null,
+   "tier": null,
+   "ttft_ms": null,
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "thinking": 0
+   },
+   "within_budget": true,
+   "prompt": null,
+   "ms": 5,
+   "llm_calls": 0,
+   "model_used": null,
+   "degraded": [],
+   "answer": "I can't answer this: no current access grant for this viewer in the task's room. I show no task details and every result stays null.",
+   "checks": null
+  },
+  {
+   "qid": "x29e267e6f08b",
+   "clock": "4:12 pm",
+   "kind": "price",
+   "message": "The supplier says the price went up 8%. Is that the full increase?",
+   "repeat": true,
+   "correct": true,
+   "expected": "states INR 5,28,000 and 10%",
+   "grounded": true,
+   "fallback": false,
+   "routed": true,
+   "intents": [
+    "price"
+   ],
+   "rewrite_mode": "rules",
+   "cache_hit": true,
+   "cache": "exact",
+   "tier": "small",
+   "ttft_ms": 3,
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "thinking": 0
+   },
+   "within_budget": true,
+   "prompt": null,
+   "ms": 4,
+   "llm_calls": 0,
+   "model_used": "gemini-3.1-flash-lite",
+   "degraded": [],
+   "answer": "No, that is not the full increase. Based on the issued quote [xd45d4a1e193d], the annual recurring charge is INR 58,08,000. Compared to the current charge of INR 52,80,000, the actual increase is INR 5,28,000, which represents a 10.00% increase [price].",
+   "checks": [
+    "3 amounts and 1 percentages match engine results",
+    "1 cited records are visible at 4:12 pm",
+    "bus status agrees with the delivery record"
+   ]
+  },
+  {
+   "qid": "x29e267e6f08b",
+   "clock": "4:12 pm",
+   "kind": "status",
+   "message": "Have the buses actually been booked yet?",
+   "repeat": true,
+   "correct": true,
+   "expected": "says the buses are NOT reserved",
+   "grounded": true,
+   "fallback": false,
+   "routed": true,
+   "intents": [
+    "followup"
+   ],
+   "rewrite_mode": "rules",
+   "cache_hit": true,
+   "cache": "semantic",
+   "tier": "small",
+   "ttft_ms": 380,
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "thinking": 0
+   },
+   "within_budget": true,
+   "prompt": null,
+   "ms": 381,
+   "llm_calls": 0,
+   "model_used": "gemini-3.1-flash-lite",
+   "degraded": [],
+   "answer": "No, the buses have not been reserved. As of 4:12 pm, the task [x79d7179279ab] is overdue, and there is no valid HOLD request sent to the supplier [followup].",
+   "checks": [
+    "0 amounts and 0 percentages match engine results",
+    "1 cited records are visible at 4:12 pm",
+    "bus status agrees with the delivery record"
+   ]
+  }
+ ]
+}
